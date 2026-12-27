@@ -9,4 +9,5 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Accessible line, bar and area chart scenes with draw commands, spoken semantics, `niceTicks`, `contrastRatio` and `toSvg`.
 - Initial project structure from the factory utility template.
