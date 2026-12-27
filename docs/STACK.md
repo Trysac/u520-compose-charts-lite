@@ -19,7 +19,7 @@
 | Tool | Why not |
 |---|---|
 | Maven | Gradle is the build the Kotlin tooling (compiler plugin, Kover, detekt) is made for. |
-| Kotest | jqwik and JUnit 5 cover properties and examples with the conformance tag shared with Java. |
+| Kotest | jqwik and JUnit 5 cover properties and examples. |
 | Dokka | KDoc presence is enforced by detekt; a rendered site is not needed for a small library. |
 | Explicit API mode | Visibility and return types everywhere add friction; KDoc on public declarations is required instead. |
 | Shell scripts for gates | Not portable to Windows; the gates are a Java program in `scripts/Check.java`. |

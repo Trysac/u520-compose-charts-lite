@@ -1,30 +1,17 @@
 # Architecture
 
-## Purpose
+compose-charts-lite is a pure Kotlin/JVM library with no dependencies beyond the standard library; it uses no Android or Compose code.
 
-`io.github.trysac:compose-charts-lite` is a small, dependency-free Kotlin library: Computes accessible line, bar and area charts as draw commands and spoken descriptions that a Compose canvas can render directly
+- `Charts.kt`: the three public chart functions, input validation and the value scale.
+- `Layout.kt`: plot geometry shared by all drawing steps (margins, value to coordinate mapping).
+- `Drawing.kt`: grid, axes, legend and series drawing as `DrawCommand`s.
+- `Semantics.kt`: summary sentences, point labels and 48 unit touch rectangles.
+- `Ticks.kt`: `niceTicks` using exact `BigDecimal` arithmetic.
+- `Contrast.kt`: WCAG contrast ratio rounded to two decimals.
+- `Svg.kt`: `toSvg` renders the same commands as SVG.
+- `Text.kt`: the `DrawCommand` types and `FillKind`.
+- `BlankInputException.kt`: `ChartException`, `Series`, `ChartSize` and `ChartStyle`.
 
-## Shape
+Limits: at most 4 series, 10000 points per series, series names of 1 to 100 characters, scene sizes from 120 by 160 to 10000, and 500000 commands for `toSvg`. Every failure is a `ChartException` with a stable `code`.
 
-```text
-caller code --> package io.github.trysac.compose_charts_lite (src/main/kotlin)
-                    |
-                    +-- objects and top-level functions that are pure; no I/O, no global mutable state
-                    +-- internal or private helpers (optional)
-```
-
-- **Public API**: every public declaration of the package. `internal` and `private` declarations
-  may change without a major version.
-- **Errors**: invalid input throws an `IllegalArgumentException` subclass of the library (such as
-  `BlankInputException`) documented with `@throws`. The library never prints or exits.
-- **Side effects**: none. If a feature needs I/O, accept an `InputStream`, a `Reader` or a small
-  interface instead of opening resources, and record the choice in an ADR.
-
-## Quality contract
-
-`scripts/Check.java` is the single definition of the gates; `fabrica.json` tells the factory and CI
-how to run it. See [TESTING.md](TESTING.md).
-
-## Decisions
-
-Architecture decisions are recorded in [decisions/](decisions/) as numbered ADRs.
+Series are told apart by colour, dash (lines) and pattern (bars, areas). Style and series are validated when a chart function is called.
